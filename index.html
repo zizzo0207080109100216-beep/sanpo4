@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>いのちを守る立川さんぽ ― 安心して歩ける街</title>
+<meta property="og:title" content="いのちを守る立川さんぽ ― 安心して歩ける街">
+<meta property="og:image" content="station.jpg">
+<meta property="og:description" content="立川の街を歩きながらAEDの場所を知るガイドブック">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="station.jpg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Noto+Serif+JP:wght@400;700&display=swap');
+:root{
+  --pk:#e8456a; --tl:#3aada0; --nv:#3a5a7a; --or:#e07a30; --pu:#7a5090;
+  --lp:#fde8ed; --lt:#e6f6f5; --lo:#fdf0e6; --lv:#f0e8f8; --lb:#e8f0f8;
+  --tx:#1a1a1a; --gr:#444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans JP',sans-serif;background:#aaa;color:var(--tx)}
+.pg{width:794px;height:1123px;margin:20px auto;background:#fff;
+    box-shadow:0 4px 20px rgba(0,0,0,.25);overflow:hidden;
+    display:flex;flex-direction:column;page-break-after:always}
+.hd{padding:14px 26px;font-size:22px;font-weight:700;color:#fff;flex-shrink:0}
+.hd.pk{background:var(--pk)} .hd.tl{background:var(--tl)} .hd.nv{background:var(--nv)}
+.hd.or{background:var(--or)} .hd.pu{background:var(--pu)} .hd.rd{background:#c0392b}
+.bd{flex:1;min-height:0;overflow:hidden;padding:12px 22px 10px;display:flex;flex-direction:column;gap:8px}
+.ft{border-top:2px solid var(--pk);padding:3px 22px;font-size:11px;color:#aaa;flex-shrink:0}
+.fill{flex:1;min-height:0;overflow:hidden}
+.fill img{width:100%;height:100%;object-fit:cover;display:block}
+.s0{flex-shrink:0}
+.row{display:flex;gap:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.h1{font-family:'Noto Serif JP',serif;font-size:27px;font-weight:700;text-align:center;letter-spacing:.06em}
+.h2{font-size:19px;font-weight:700}
+.h2.pk{color:var(--pk)} .h2.tl{color:var(--tl)} .h2.nv{color:var(--nv)}
+.h2.or{color:var(--or)} .h2.pu{color:var(--pu)}
+.body{font-size:16px;line-height:1.75}
+.lbl{font-size:13px;color:var(--gr);font-weight:600;margin:5px 0 2px}
+.aed{background:#e74c3c;border-radius:5px;color:#fff;font-weight:900;
+     display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.aed.xl{width:44px;height:44px;font-size:11px}
+.aed.md{width:26px;height:26px;font-size:8px}
+.aed.sm{width:20px;height:20px;font-size:7px}
+.box{padding:10px 13px;border-radius:4px;flex-shrink:0}
+.box.pk{background:var(--lp);border-left:5px solid var(--pk)}
+.box.tl{background:var(--lt);border-left:5px solid var(--tl)}
+.box.or{background:var(--lo);border-left:5px solid var(--or)}
+.box.pu{background:var(--lv);border-left:5px solid var(--pu)}
+.box.nv{background:var(--lb);border-left:5px solid var(--nv)}
+.box.gray{background:#f4f4f4;border-left:5px solid #ccc}
+.bh{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:700;margin-bottom:5px}
+.bh.pk{color:var(--pk)} .bh.tl{color:var(--tl)} .bh.nv{color:var(--nv)}
+.bh.or{color:var(--or)} .bh.pu{color:var(--pu)}
+.al{list-style:none}
+.al li{font-size:15px;padding:2px 0 2px 10px;line-height:1.5}
+.al li.tl{border-left:3px solid var(--tl)}
+.al li.nv{border-left:3px solid var(--nv)}
+.al li.or{border-left:3px solid var(--or)}
+.al li.pu{border-left:3px solid var(--pu)}
+.cap{font-size:12px;color:#fff;padding:4px 10px;text-align:center;flex-shrink:0;line-height:1.3}
+.cap.pk{background:var(--pk)} .cap.tl{background:var(--tl)} .cap.nv{background:var(--nv)}
+.cap.or{background:var(--or)} .cap.pu{background:var(--pu)} .cap.dk{background:#333}
+.chk{list-style:none}
+.chk li{font-size:16px;padding:3px 0;display:flex;gap:6px;line-height:1.55}
+.chk li::before{content:"✓";font-weight:700;flex-shrink:0}
+.chk.or li::before{color:var(--or)} .chk.tl li::before{color:var(--tl)} .chk.pk li::before{color:var(--pk)}
+.warn{background:var(--lo);border:1.5px solid var(--or);padding:10px 12px;border-radius:4px;flex-shrink:0}
+.warn-in{background:#fff8f0;padding:8px 11px;border-radius:3px;margin-top:6px;font-size:16px}
+
+/* 夜間AED — 読みやすく、余白活用 */
+.nb{flex-shrink:0;margin-bottom:0}
+.nbt{font-size:19px;font-weight:700;background:#f0f0f0;padding:8px 13px;margin-bottom:8px}
+.nbs{font-size:15px;color:var(--gr);margin-bottom:8px;line-height:1.6}
+.nbr{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start}
+.nbi{background:var(--pu);color:#fff;border-radius:5px;width:28px;height:28px;min-width:28px;
+     display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900}
+.nbl{font-weight:700;font-size:17px;color:var(--pu);margin-bottom:4px}
+.nbit{list-style:none}
+.nbit li{font-size:16px;color:var(--gr);padding-left:12px;position:relative;line-height:1.65}
+.nbit li::before{content:"・";position:absolute;left:0}
+
+.sbox{background:var(--lt);border-left:5px solid var(--tl);padding:11px 14px;flex-shrink:0}
+.sbh{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;color:var(--tl);margin-bottom:8px}
+.sr{display:flex;gap:9px;align-items:flex-start;margin:5px 0;font-size:16px}
+.sn{background:#e74c3c;color:#fff;border-radius:50%;width:24px;height:24px;min-width:24px;
+    display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.cv-top{flex:1;min-height:0;position:relative;overflow:hidden;
+        display:flex;align-items:center;justify-content:center;
+        background:linear-gradient(140deg,#7a9aaa,#a0b8c0 55%,#6a8898)}
+.cv-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.cv-card{position:relative;z-index:1;background:var(--pk);color:#fff;padding:38px 54px;text-align:center}
+.cv-t{font-family:'Noto Serif JP',serif;font-size:54px;font-weight:700;line-height:1.25;letter-spacing:.06em;margin-bottom:14px}
+.cv-s{font-size:22px;font-weight:300;letter-spacing:.18em;border-top:1px solid rgba(255,255,255,.5);padding-top:12px}
+.cv-tag{font-size:15px;margin-top:12px;opacity:.88;letter-spacing:.1em}
+.cv-bot{background:#567a88;padding:26px;display:flex;justify-content:center;flex-shrink:0}
+.cv-cta{background:#fff;color:var(--pk);padding:10px 44px;font-size:17px;font-weight:700;text-align:center;line-height:1.7}
+.mokuji{flex:1;min-height:0;padding:13px 40px 8px;display:flex;flex-direction:column}
+.mt{font-family:'Noto Serif JP',serif;font-size:25px;font-weight:700;text-align:center;margin-bottom:11px;letter-spacing:.12em}
+.mj{display:flex;align-items:baseline;padding:8px 0;border-bottom:1px dashed #ddd;flex-shrink:0}
+.mj:first-of-type{border-top:1px dashed #ddd}
+.mn{font-size:12px;color:#bbb;width:28px;flex-shrink:0}
+.mb{width:5px;border-radius:3px;flex-shrink:0;margin-right:9px;align-self:stretch}
+.ml{font-size:17px;font-weight:500}
+.ml span{font-size:12px;font-weight:400;color:var(--gr);margin-left:7px}
+.md{flex:1;border-bottom:1px dotted #ccc;margin:0 9px;position:relative;top:-3px}
+.mp{font-size:15px;font-weight:700;color:var(--pk);width:22px;text-align:right;flex-shrink:0}
+.maphd{text-align:center;padding:10px 14px;background:#fff0f0;flex-shrink:0}
+.mapht{font-size:19px;font-weight:700;color:var(--pk);margin-bottom:3px}
+.mapleg{display:flex;gap:18px;justify-content:center;font-size:14px;flex-shrink:0;margin:5px 0}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}
+.mapft{background:#c0392b;color:#fff;text-align:center;font-weight:700;font-size:14px;padding:7px;flex-shrink:0}
+.mapqr{background:#fff8f0;border:1.5px solid var(--pk);padding:11px 13px;display:flex;gap:13px;align-items:center;flex-shrink:0}
+.bc{flex:1;background:var(--pk);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:40px;color:#fff}
+@media print{body{background:#fff}.pg{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+
+<!-- P1 表紙 -->
+<div class="pg">
+  <div class="cv-top">
+    <img class="cv-bg" src="station.jpg" alt="">
+    <div class="cv-card">
+      <div class="cv-t">いのちを守る<br>立川さんぽ</div>
+      <div class="cv-s">安心して歩ける街</div>
+      <div class="cv-tag">いつものおでかけに、もしもの安心を。</div>
+    </div>
+  </div>
+  <div class="cv-bot"><div class="cv-cta">このガイドを持って、立川の街を歩いてみませんか？</div></div>
+</div>
+
+<!-- P2 目次 -->
+<div class="pg">
+  <div class="hd pk">目次</div>
+  <div class="mokuji">
+    <div class="mt">Contents</div>
+    <div class="mj"><div class="mn">P3</div><div class="mb" style="background:var(--pk)"></div><div class="ml">このガイドブックの使い方 <span>3つの活用シーン</span></div><div class="md"></div><div class="mp">3</div></div>
+    <div class="mj"><div class="mn">P4</div><div class="mb" style="background:var(--tl)"></div><div class="ml">『凪のお暇』聖地巡礼コース <span>コース概要</span></div><div class="md"></div><div class="mp">4</div></div>
+    <div class="mj"><div class="mn">P5</div><div class="mb" style="background:var(--pk)"></div><div class="ml">サンサンロード周辺・GREEN SPRINGS</div><div class="md"></div><div class="mp">5</div></div>
+    <div class="mj"><div class="mn">P6</div><div class="mb" style="background:var(--nv)"></div><div class="ml">立川地方合同庁舎＆中央図書館</div><div class="md"></div><div class="mp">6</div></div>
+    <div class="mj"><div class="mn">P7</div><div class="mb" style="background:var(--tl)"></div><div class="ml">国営昭和記念公園エリア</div><div class="md"></div><div class="mp">7</div></div>
+    <div class="mj"><div class="mn">P8</div><div class="mb" style="background:var(--or)"></div><div class="ml">多摩川緑地野球場付近</div><div class="md"></div><div class="mp">8</div></div>
+    <div class="mj"><div class="mn">P9</div><div class="mb" style="background:var(--or)"></div><div class="ml">ららぽーと立川コース</div><div class="md"></div><div class="mp">9</div></div>
+    <div class="mj"><div class="mn">P10</div><div class="mb" style="background:var(--or)"></div><div class="ml">スポーツ＆イベント施設コース <span>競輪場・アリーナ・MAO RINK</span></div><div class="md"></div><div class="mp">10</div></div>
+    <div class="mj"><div class="mn">P11</div><div class="mb" style="background:var(--pu)"></div><div class="ml">夜でも使えるAEDのある場所 <span>エリア1〜2</span></div><div class="md"></div><div class="mp">11</div></div>
+    <div class="mj"><div class="mn">P12</div><div class="mb" style="background:var(--pu)"></div><div class="ml">夜でも使えるAEDのある場所 <span>エリア3〜5</span></div><div class="md"></div><div class="mp">12</div></div>
+    <div class="mj"><div class="mn">P13</div><div class="mb" style="background:var(--nv)"></div><div class="ml">AEDとは？ <span>機種紹介・使い方3ステップ</span></div><div class="md"></div><div class="mp">13</div></div>
+    <div class="mj"><div class="mn">P14</div><div class="mb" style="background:#c0392b"></div><div class="ml">街のAEDマップ <span>立川市612箇所</span></div><div class="md"></div><div class="mp">14</div></div>
+    <div class="mj"><div class="mn">P15</div><div class="mb" style="background:#c0392b"></div><div class="ml">編集後記</div><div class="md"></div><div class="mp">15</div></div>
+    <div class="mj"><div class="mn">P16</div><div class="mb" style="background:var(--pk)"></div><div class="ml">もしもの時の連絡先 <span>119 / #7119</span></div><div class="md"></div><div class="mp">16</div></div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P3 使い方 -->
+<div class="pg">
+  <div class="hd pk">このガイドブックの使い方</div>
+  <div class="bd">
+    <div class="box pk s0">
+      <div class="bh pk">この街には、思っているより近くにAEDがあります。</div>
+      <p class="body">この街では、買い物の途中でも、通学路でも、誰かのすぐ近くにAEDがあります。この冊子は、それを「見える形」にした地図です。</p>
+    </div>
+    <p class="h2 pk s0">このガイドブックの3つの使い方</p>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;">
+      <div style="flex:1;display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--lt);border-radius:4px;"><div class="aed xl">AED</div><div><div style="font-size:19px;font-weight:700;color:var(--tl);margin-bottom:4px;">観光客の方へ</div><p class="body">聖地巡礼コースで楽しみながら、安心できる場所を把握しておきましょう</p></div></div>
+      <div style="flex:1;display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--lb);border-radius:4px;"><div class="aed xl">AED</div><div><div style="font-size:19px;font-weight:700;color:var(--nv);margin-bottom:4px;">通勤・通学の方へ</div><p class="body">駅からあなたの目的地まで、何台のAEDがありますか？</p></div></div>
+      <div style="flex:1;display:flex;align-items:center;gap:14px;padding:14px 16px;background:var(--lo);border-radius:4px;"><div class="aed xl">AED</div><div><div style="font-size:19px;font-weight:700;color:var(--or);margin-bottom:4px;">住民の方へ</div><p class="body">24時間利用できる施設で、夜間の安心を手に入れる</p></div></div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;padding:11px 13px;background:#f4f4f4;border-radius:4px;flex-shrink:0;"><div class="aed md">AED</div><div><strong class="body">リアルタイムで最寄りのAEDを探すには</strong><br><span class="body">Googleマイマップ「立川市AEDマップ」を併用すると、現在地から一番近いAEDをすぐに見つけられます。</span></div></div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P4 凪のお暇 -->
+<div class="pg">
+  <div class="hd tl">🎬 『凪のお暇』聖地巡礼コース</div>
+  <div class="bd">
+    <div class="box tl s0"><p class="body">立川は多くのドラマのロケ地です。黒木華さん主演でドラマ化された『凪のお暇』のロケ地を巡りながら、AEDを探してみましょう。</p></div>
+    <div class="h1 s0">凪が歩いた立川を、そのまま歩いてみる</div>
+    <div class="fill" style="border:1px solid #ddd;"><img src="nagi_map.jpg" alt="凪のお暇 ロケ地マップ"></div>
+    <div class="box or s0">
+      <div class="bh or"><div class="aed sm">AED</div>このコースのポイント</div>
+      <ul class="chk or"><li>全長約5km、徒歩で約2時間のコース</li><li>コース上に約20箇所のAEDが設置されています</li><li>カフェやベンチも多く、休憩しながら楽しめます</li></ul>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P5 GREEN SPRINGS
+  上段: AED写真(左固定高さ) + AEDリスト全項目(右・高さ自動)
+  下段: 漫画(左) + 工事写真(右) → crop済み(y=170-695, x各指定) → flex:1
+-->
+<div class="pg">
+  <div class="hd pk">サンサンロード周辺・GREEN SPRINGS</div>
+  <div class="bd">
+    <p class="h2 pk s0">凪が歩いた、日常のまんなか</p>
+    <p class="body s0">ドラマや漫画でも印象的な、開放感のあるメインストリート。凪が何気なく歩いていた場所です。うららママが働く建設工事現場として建設中のGREEN SPRINGSが登場します。</p>
+    <!-- 上段 -->
+    <div class="g2 s0">
+      <div style="display:flex;flex-direction:column;">
+        <div style="height:190px;overflow:hidden;"><img src="aed_green.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" alt="GREEN SPRINGS AED"></div>
+        <div class="cap pk">GREEN SPRINGS 2F リビングルームE AED</div>
+      </div>
+      <div class="box tl">
+        <div class="bh tl"><div class="aed md">AED</div>このエリアのAED</div>
+        <div class="lbl">GREEN SPRINGS</div>
+        <ul class="al"><li class="tl">2F　リビングルームE等に設置</li></ul>
+        <div class="lbl">サンサンロード周辺ビル</div>
+        <ul class="al">
+          <li class="tl">立川地方合同庁舎</li>
+          <li class="tl">損保ジャパン立川ビル</li>
+          <li class="tl">多摩信用金庫（本店）</li>
+          <li class="tl">立川共同ビルディング</li>
+        </ul>
+      </div>
+    </div>
+    <!-- 下段: crop済み漫画+工事写真のみ（Souffleロゴ・タブ・アドレスバー・キャプション文字なし） -->
+    <div class="g2" style="flex:1;min-height:0;">
+      <div style="display:flex;flex-direction:column;min-height:0;">
+        <div style="flex:1;overflow:hidden;"><img src="gs_manga.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" alt="漫画 GREEN SPRINGS建設中"></div>
+        <div class="cap pk">🎬 漫画：GREEN SPRINGS建設中</div>
+      </div>
+      <div style="display:flex;flex-direction:column;min-height:0;">
+        <div style="flex:1;overflow:hidden;"><img src="gs_photo.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" alt="実写 GREEN SPRINGS建設中"></div>
+        <div class="cap pk">実際の建設中の様子</div>
+      </div>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P6 中央図書館 -->
+<div class="pg">
+  <div class="hd nv">立川地方合同庁舎＆中央図書館</div>
+  <div class="bd">
+    <p class="h2 nv s0">凪が再出発の手続きをした場所、読書好きの凪が訪れた図書館</p>
+    <p class="body s0">ハローワーク北立川のモデルが立川地方合同庁舎。ドラマでは凪がウィッシュリストを作ろうとするシーンで中央図書館が登場します。</p>
+    <div class="g2 s0">
+      <div style="display:flex;flex-direction:column;">
+        <div style="height:220px;overflow:hidden;"><img src="joshi_aed.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;" alt="女性総合センター AED"></div>
+        <div class="cap nv">女性総合センター（中央図書館）1F AED</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div class="box nv">
+          <div class="bh nv"><div class="aed md">AED</div>立川地方合同庁舎</div>
+          <ul class="al"><li class="nv">6階　関東法務局</li><li class="nv">7階　関東財務局</li></ul>
+        </div>
+        <div class="box nv">
+          <div class="bh nv"><div class="aed md">AED</div>中央図書館</div>
+          <ul class="al">
+            <li class="nv">2F　カウンター後ろ</li>
+            <li class="nv">3F　レファレンス室カウンター後ろ</li>
+            <li class="nv">4F　保存書庫児童入口付近</li>
+            <li class="nv">女性総合センター　1F入口すぐ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="fill" style="border:1px solid #ddd;background:#f8f8f8;">
+      <img src="lib_manga.jpg" style="width:100%;height:100%;object-fit:contain;background:#f8f8f8;display:block;" alt="凪のお暇 図書館漫画シーン">
+    </div>
+    <div class="cap nv s0">🎬 漫画シーン：凪が本を読む中央図書館</div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P7 昭和記念公園 -->
+<div class="pg">
+  <div class="hd tl">国営昭和記念公園エリア</div>
+  <div class="bd">
+    <p class="h2 tl s0">芝生の上で、少しだけ心が軽くなる場所</p>
+    <p class="body s0">凪たちが訪れた広大な公園エリア。青空の下で食べる「ツナ缶のっけトースト」は絶品です。ドラマ版では多摩川緑地野球場付近の一本木が実際のロケ地として使われました。</p>
+    <div style="height:320px;overflow:hidden;flex-shrink:0;border:1px solid #ddd;"><img src="tama_tree.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;" alt="一本木ロケ地"></div>
+    <div class="cap tl s0">🎬 ドラマロケ地「一本木」— 多摩川緑地野球場付近（撮影クルーの様子）</div>
+    <div class="g2" style="flex:1;min-height:0;">
+      <div class="box tl" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="bh tl" style="font-size:18px;"><div class="aed md">AED</div>公園の魅力</div>
+        <ul class="al" style="font-size:17px;"><li class="tl">広大な芝生エリアでピクニック</li><li class="tl">四季折々の花々・サイクリング</li><li class="tl">カフェ・レストラン</li></ul>
+      </div>
+      <div class="box tl" style="display:flex;flex-direction:column;justify-content:center;">
+        <div class="bh tl" style="font-size:18px;"><div class="aed md">AED</div>昭和記念公園のAED</div>
+        <ul class="al" style="font-size:17px;"><li class="tl">管理センター</li><li class="tl">花みどり文化センター</li><li class="tl">各入口付近</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P8 多摩川緑地 -->
+<div class="pg">
+  <div class="hd or">多摩川緑地野球場付近</div>
+  <div class="bd">
+    <p class="h2 or s0">ゴンと炭を囲んだ河川敷</p>
+    <p class="body s0">凪とゴンの節約バーベキューのシーンで使われた場所。静かな川辺の空気が、心を落ち着かせてくれます。</p>
+    <div style="height:300px;overflow:hidden;flex-shrink:0;border:1px solid #ddd;"><img src="tama_bridge.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block;" alt="多摩川橋の下ロケ"></div>
+    <div class="cap or s0">🎬 ドラマロケ地 — 多摩川緑地野球場付近・橋の下（撮影クルーの様子）</div>
+    <div class="warn s0" style="font-size:17px;">
+      <div class="bh or" style="font-size:18px;"><div class="aed md">AED</div>多摩川緑地のAED（要注意エリア）</div>
+      <div class="warn-in" style="font-size:17px;">川沿いは建物が少ないため、事前に位置を把握しておくことが重要です。<ul class="al" style="margin-top:6px;font-size:17px;"><li class="or">多摩川緑地野球場　管理棟（AED設置）</li><li class="or">立川市多摩川図書館（館内設置）</li></ul></div>
+    </div>
+    <div class="box or s0">
+      <div class="bh or" style="font-size:18px;"><div class="aed sm">🎬</div>聖地巡礼アドバイス</div>
+      <ul class="chk or" style="font-size:17px;"><li>コース全体で約20箇所のAEDが利用可能</li><li>オンラインマップ併用で最寄りAEDを即検索</li><li>写真撮影に夢中になっても、備えは忘れずに</li></ul>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P9 ららぽーと -->
+<div class="pg">
+  <div class="hd or">ららぽーと立川コース</div>
+  <div class="bd">
+    <div class="box or s0"><p class="body">凪の散歩道を抜けると、今度は少しにぎやかな立川が見えてくる。</p></div>
+    <div style="height:320px;overflow:hidden;flex-shrink:0;border:1px solid #ddd;"><img src="laraport.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center top;display:block;" alt="ららぽーと立川1階総合受付"></div>
+    <div class="cap or s0">ららぽーと立川 1階 総合受付 — カウンター内にAEDマーク（写真左上）</div>
+    <div class="box or s0">
+      <div class="bh or" style="font-size:18px;"><div class="aed md">AED</div>立川駅 → ららぽーと立川コース</div>
+      <ul class="al" style="font-size:17px;"><li class="or">距離：約1.5km（徒歩約20分）</li><li class="or">ルート上のAED：約8箇所</li><li class="or">ららぽーと立川：各階に設置（1F総合受付・3F等）</li></ul>
+    </div>
+    <div class="box or s0">
+      <div class="bh or" style="font-size:18px;"><div class="aed sm">AED</div>ららぽーとでの買い物を安心して楽しむ</div>
+      <ul class="chk or" style="font-size:17px;"><li>総合受付にAEDがあることを覚えておくと安心</li><li>家族連れ・お年寄りも多く訪れる場所だからこそ重要</li></ul>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P10 スポーツ施設 -->
+<div class="pg">
+  <div class="hd or">スポーツ＆イベント施設コース</div>
+  <div class="bd">
+    <div class="box or s0"><p class="body">昭和記念公園やららぽーと以外にも、立川にはいろんな名所があります。そんな場所にも、ちゃんとAEDは設置されています。</p></div>
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;">
+      <div style="flex:1;min-height:0;display:flex;gap:14px;align-items:stretch;">
+        <div style="width:230px;min-width:230px;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="flex:1;overflow:hidden;"><img src="keirin.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" alt="立川競輪場"></div>
+          <div class="cap or">立川競輪場</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0;">
+          <p class="body" style="margin-bottom:6px;">多摩地区で長く親しまれてきた競輪場。レース開催日には多くの人でにぎわう立川の名所。</p>
+          <div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--or);margin-bottom:4px;"><div class="aed sm">AED</div>AED設置場所</div>
+          <ul class="al"><li class="or">救護室　・　守衛所</li></ul>
+        </div>
+      </div>
+      <div style="flex:1;min-height:0;display:flex;gap:14px;align-items:stretch;">
+        <div style="width:230px;min-width:230px;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="flex:1;overflow:hidden;"><img src="arena.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" alt="アリーナ立川立飛"></div>
+          <div class="cap nv">アリーナ立川立飛</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0;">
+          <p class="body" style="margin-bottom:6px;">バスケットボールやコンサートなどが行われる多目的アリーナ。試合の日は大きな歓声に包まれる。</p>
+          <div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--nv);margin-bottom:4px;"><div class="aed sm">AED</div>AED設置場所</div>
+          <ul class="al"><li class="nv">1F　総合案内所横</li><li class="nv">2F　南1エスカレーター下</li><li class="nv">3F　北2エスカレーター下</li></ul>
+        </div>
+      </div>
+      <div style="flex:1;min-height:0;display:flex;gap:14px;align-items:stretch;">
+        <div style="width:230px;min-width:230px;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="flex:1;overflow:hidden;"><img src="mao_rink.jpg" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;" alt="MAO RINK"></div>
+          <div class="cap pu">MAO RINK TACHIKAWA TACHIHI</div>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 0;">
+          <p class="body" style="margin-bottom:6px;">浅田真央さんプロデュース、浅田さんの夢であった「世界一のスケーターを育てる」場所や、多くの方がスケートを楽しめる場。</p>
+          <div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;color:var(--pu);margin-bottom:4px;"><div class="aed sm">AED</div>AED設置場所</div>
+          <ul class="al"><li class="pu">1階　受付事務所内</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P11 夜間AED①
+  読みやすく: nbt=19px, nbl=17px, nbit=16px, 行間1.65, nbr間隔10px
+  下余白を使うため2エリア分でページを均等に埋める
+-->
+<div class="pg">
+  <div class="hd pu">夜でも使えるAEDのある場所</div>
+  <div class="bd" style="gap:0;">
+    <div class="box pu s0" style="margin-bottom:10px;"><p class="body">深夜の帰り道。駅前のコンビニの明かりを見ると、少し安心する。あの光の中には、AEDもある。この街は、夜でも命を守る準備ができています。</p></div>
+    <!-- エリア1 flex:1で余白を吸収 -->
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;">
+      <div class="nb">
+        <div class="nbt">【1．立川駅周辺・曙町・高松町】</div>
+        <p class="nbs">駅周辺はコンビニやホテルが密集しており、夜間でも非常に強い救急ネットワークがあります。</p>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">コンビニ（セブン-イレブン）</div><ul class="nbit"><li>立川ピタゴラス通り店（曙町2-6-8）</li><li>ホテルエミシア東京立川店（曙町2-14-16）</li><li>立川曙町2丁目店（曙町2-42-23） / 立川曙町3丁目店（曙町3-7-15）</li><li>立川高松町店（高松町2-22-1） / 立川高松町西店（高松町3-21-3）</li></ul></div></div>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">公共・医療・宿泊</div><ul class="nbit"><li>立川警察署 / 立川駅北口交番 / 高松町交番</li><li>ホテル日航立川 東京 / ソラノホテル</li><li>国立病院機構 災害医療センター（救急入口）</li></ul></div></div>
+      </div>
+      <div class="nb">
+        <div class="nbt">【2．柴崎町・富士見町・西立川】</div>
+        <p class="nbs">住宅街の中にあるコンビニや交番が重要な拠点となります。</p>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">コンビニ（セブン-イレブン）</div><ul class="nbit"><li>立川駅南口店（柴崎町3-6-8） / 立川南駅前店（柴崎町3-6-23）</li><li>立川柴崎町1丁目店（柴崎町1-10-6） / 立川柴崎町2丁目店（柴崎町2-3-1）</li><li>立川富士見町店（富士見町2-10-3） / 立川富士見町7丁目店（富士見町7-29-10）</li></ul></div></div>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">公共・宿泊</div><ul class="nbit"><li>立川駅南口交番 / 富士見町交番 / 富士堰交番</li><li>立川ワシントンホテル / 立川マイステイズ</li></ul></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P12 夜間AED② -->
+<div class="pg">
+  <div class="hd pu">夜でも使えるAEDのある場所</div>
+  <div class="bd" style="gap:0;">
+    <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;">
+      <div class="nb">
+        <div class="nbt">【3．錦町・羽衣町】</div>
+        <p class="nbs">立川消防署の本署があるエリアです。</p>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">コンビニ（セブン-イレブン）</div><ul class="nbit"><li>立川錦町2丁目店（錦町2-5-16） / 立川通り店（錦町3-1-10）</li><li>立川羽衣町2丁目店（羽衣町2-5-13） / 立川羽衣町3丁目店（羽衣町3-16-18）</li></ul></div></div>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">公共・医療</div><ul class="nbit"><li>東京消防庁 立川消防署（本署・錦町出張所）</li><li>立川相互病院（救急受付） / 立川病院（救急受付）</li><li>錦町交番 / 羽衣町交番</li></ul></div></div>
+      </div>
+      <div class="nb">
+        <div class="nbt">【4．砂川・幸・若葉・柏・緑町】</div>
+        <p class="nbs">モノレール沿線や主要道路沿いのコンビニが中心です。</p>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">コンビニ（セブン-イレブン）</div><ul class="nbit"><li>立川砂川町店（砂川町2-40-4） / 立川砂川三番店（砂川町3-25-2）</li><li>立川栄町3丁目店（栄町3-21-1） / 立川幸町店（幸町2-28-1）</li><li>立川若葉町3丁目店（若葉3-31-2） / 立川砂川七番店（柏町2-15-22）</li><li>立川柏町4丁目店（柏町4-28-1） / 立川緑町店（緑町6-5）</li></ul></div></div>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">公共</div><ul class="nbit"><li>立川消防署 砂川出張所 / 砂川四番交番 / 砂川八番交番</li></ul></div></div>
+      </div>
+      <div class="nb">
+        <div class="nbt">【5．上砂・一番・西砂】</div>
+        <p class="nbs">駅から離れた地域では、24時間営業のコンビニが「命の砦」となります。</p>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">コンビニ（セブン-イレブン）</div><ul class="nbit"><li>立川武蔵砂川駅前店（上砂町5-48-2） / 立川東文化通り店（一番町1-24-8）</li><li>立川一番町4丁目店（一番町4-39-3） / 立川西砂2丁目店（西砂町2-60-3）</li></ul></div></div>
+        <div class="nbr"><div class="nbi">AED</div><div><div class="nbl">公共</div><ul class="nbit"><li>天王橋交番 / 一番町六丁目駐在所</li></ul></div></div>
+      </div>
+      <div style="background:var(--lv);border-left:5px solid var(--pu);padding:13px 16px;flex-shrink:0;">
+        <div style="display:flex;align-items:center;gap:9px;font-weight:700;color:var(--pu);font-size:18px;margin-bottom:9px;"><div class="aed md">AED</div>夜間の安心ポイント</div>
+        <ul class="chk pk"><li>コンビニは24時間AED利用可能な「命の砦」</li><li>ホテルのフロントは深夜でも対応可能</li><li>警察署・交番・消防署は常時対応可能</li></ul>
+      </div>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P13 AEDとは -->
+<div class="pg">
+  <div class="hd nv">AEDとは？</div>
+  <div class="bd">
+    <div class="box gray s0"><p class="body">この冊子に出てきたAEDは、特別な場所にあるものではありません。駅の近く、図書館、ショッピングモール、いつもの街の中にあります。</p></div>
+    <div class="row s0" style="align-items:flex-start;gap:16px;">
+      <div><div style="font-size:44px;font-weight:900;color:var(--tl);line-height:1;">AED</div><div style="font-size:17px;font-weight:700;margin-top:3px;">自動体外式除細動器</div></div>
+      <p class="body" style="flex:1;padding-top:3px;">心臓が痙攣し血液を流すポンプ機能を失った状態（心室細動）になった心臓に電気ショックを与え正常なリズムに戻す医療機器です。<strong>音声ガイドに従うだけで、誰でも安全に使えます。</strong></p>
+    </div>
+    <div class="fill" style="border:1px solid #ddd;background:#fff;"><img src="aed_types.jpg" style="object-fit:contain;background:#fff;" alt="AED機種一覧"></div>
+    <div class="cap dk s0">立川市内に設置されている主なAED機種（8機種）</div>
+    <div class="sbox s0">
+      <div class="sbh"><div class="aed md">AED</div>AEDの使い方（3ステップ）</div>
+      <div class="sr"><div class="sn">1</div><div class="body"><strong>電源を入れる</strong>（ふたを開けると自動で入る機種も）</div></div>
+      <div class="sr"><div class="sn">2</div><div class="body"><strong>パッドを貼る</strong>（音声ガイドに従って2枚のパッドを貼付）</div></div>
+      <div class="sr"><div class="sn">3</div><div class="body"><strong>ボタンを押す</strong>（電気ショックが必要な場合のみ）</div></div>
+    </div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P14 AEDマップ -->
+<div class="pg">
+  <div class="hd rd">街のAEDマップ</div>
+  <div class="bd" style="gap:6px;">
+    <div class="maphd s0"><div class="mapht">立川の身近な場所にあるAEDをまとめました。</div><p class="body">今日歩いた道に、AEDはいくつありましたか。</p></div>
+    <div class="fill" style="border:1px solid #ddd;"><img src="aed_map.jpg" alt="立川市AEDマップ"></div>
+    <div class="mapleg s0"><span><span class="dot" style="background:#e8a030;"></span>教育関連施設</span><span><span class="dot" style="background:#30a0e0;"></span>公共施設</span><span><span class="dot" style="background:#e03060;"></span>民間施設</span></div>
+    <div class="mapft s0">立川市AEDマップ（教育関連施設・公共施設・民間施設　612箇所）</div>
+    <div class="mapqr s0"><div style="flex:1;"><p class="body" style="margin-bottom:5px;">立川市内のAED設置場所は立川市公式ホームページでも確認できます。</p><p style="color:var(--pk);font-weight:700;font-size:16px;margin-bottom:5px;">AED（自動体外式除細動器）の設置｜立川市</p><p class="body">QRコードを読み取ると、<strong>現在地から一番近いAEDをすぐに見つけられます</strong>。</p></div><div style="width:80px;height:80px;min-width:80px;overflow:hidden;border:2px solid #ddd;border-radius:4px;"><img src="qr.jpg" style="width:100%;height:100%;object-fit:contain;display:block;" alt="QRコード"></div></div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P15 編集後記 -->
+<div class="pg">
+  <div class="hd rd">編集後記</div>
+  <div class="bd" style="padding:22px 58px 18px;gap:0;justify-content:space-between;">
+    <div>
+      <p style="font-size:22px;font-weight:700;color:var(--pk);text-align:center;margin-bottom:12px;">なぜ「いのちを守る立川さんぽ」を作ったのか</p>
+      <hr style="border:none;border-top:2px solid var(--pk);margin-bottom:28px;">
+      <div style="font-size:21px;line-height:2.3;">
+        <p style="margin-bottom:22px;">街の中で、AEDが看板や掲示物に隠れてしまい、気づきにくくなっている場面を見かけたことがありました。</p>
+        <p style="margin-bottom:22px;">設置されていても、気づかれなければ、存在しないのと同じです。</p>
+        <p style="margin-bottom:22px;">どうしたら、街の人たちが自然にAEDの存在を意識できるのか。その答えの一つとして、「さんぽの中で知る」という形を考えました。</p>
+        <p>この冊子が、立川の街の中でAEDを思い出すきっかけになればうれしく思います。</p>
+      </div>
+    </div>
+    <div><hr style="border:none;border-top:2px solid var(--pk);margin-bottom:14px;"><p style="font-size:17px;color:var(--pk);">制作：小野塚健一郎（AED普及活動）</p></div>
+  </div>
+  <div class="ft">いのちを守る立川さんぽ－安心して歩ける街</div>
+</div>
+
+<!-- P16 裏表紙 -->
+<div class="pg">
+  <div class="bc">
+    <div style="font-size:24px;font-weight:700;letter-spacing:.18em;">もしもの時の連絡先</div>
+    <div><div style="background:#fff;color:var(--pk);font-size:88px;font-weight:900;padding:10px 52px;line-height:1;letter-spacing:.04em;">119</div><div style="font-size:18px;letter-spacing:.2em;text-align:center;margin-top:8px;">救急車・消防車</div></div>
+    <div style="text-align:center;"><div style="font-size:17px;margin-bottom:8px;letter-spacing:.1em;">東京消防庁 救急相談センター</div><div style="font-size:46px;font-weight:900;letter-spacing:.1em;">#7119</div><div style="font-size:14px;letter-spacing:.12em;">（24時間対応）</div></div>
+    <div style="background:rgba(255,255,255,.18);padding:14px 28px;font-size:15px;max-width:420px;line-height:2;text-align:center;border-radius:4px;">帰り道に、コンビニや図書館を見かけたら、<br>「ここにもAEDがある」と思い出してみてください。</div>
+  </div>
+</div>
+</body>
+</html>
